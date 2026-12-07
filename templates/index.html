@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shorts Forge</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600&family=JetBrains+Mono:wght@400;500&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body data-state="idle">
+<header class="top">
+  <h1>Shorts Forge</h1>
+  <span id="stateBadge" class="badge">Idle</span>
+</header>
+
+<main class="grid">
+  <section class="col controls">
+    <label for="topic" class="big">Topic</label>
+    <textarea id="topic" rows="2" placeholder="How to earn money online"></textarea>
+    <button id="generate" class="primary">Generate Short</button>
+
+    <details open>
+      <summary>Script &amp; voice</summary>
+      <div class="fields">
+        <label>Ollama URL<input id="s_ollama_url" type="text"></label>
+        <label>Ollama model<input id="s_ollama_model" type="text"></label>
+        <label>TTS engine
+          <select id="s_tts_engine"><option value="piper">Piper (local)</option><option value="elevenlabs">ElevenLabs</option></select>
+        </label>
+        <label>Voice<select id="s_voice"></select></label>
+      </div>
+    </details>
+
+    <details>
+      <summary>Captions</summary>
+      <div class="fields">
+        <label>Theme
+          <select id="s_caption_theme">
+            <option value="neon">Neon</option><option value="clean">Clean</option>
+            <option value="sunset">Sunset</option><option value="custom">Custom</option>
+          </select>
+        </label>
+        <label>Font
+          <select id="s_font_family"><option>Arial</option><option>Impact</option><option>Verdana</option><option>Segoe UI</option><option>Georgia</option><option>Courier New</option><option>DejaVu Sans</option></select>
+        </label>
+        <label>Font size <output id="o_font_size"></output><input id="s_font_size" type="range" min="36" max="110"></label>
+        <label>Text color<input id="s_text_color" type="color"></label>
+        <label>Box color<input id="s_box_color" type="color"></label>
+        <label>Box opacity <output id="o_box_opacity"></output><input id="s_box_opacity" type="range" min="0" max="100"></label>
+        <label>Border color<input id="s_border_color" type="color"></label>
+        <label>Border width <output id="o_border_width"></output><input id="s_border_width" type="range" min="0" max="12"></label>
+        <label>Corner radius <output id="o_corner_radius"></output><input id="s_corner_radius" type="range" min="0" max="80"></label>
+        <label>Animation
+          <select id="s_animation"><option value="pop">Pop</option><option value="typewriter">Typewriter</option><option value="slide-up">Slide up</option><option value="none">None</option></select>
+        </label>
+      </div>
+      <div class="cap-preview"><span id="capPreview">Your caption</span></div>
+    </details>
+
+    <details>
+      <summary>Transitions</summary>
+      <div class="fields">
+        <label>Style
+          <select id="s_transition"><option>fade</option><option>dissolve</option><option>wipeleft</option><option>wiperight</option><option>slideleft</option><option>slideup</option><option>circleopen</option><option>pixelize</option><option>radial</option><option>none</option></select>
+        </label>
+        <label>Duration <output id="o_transition_duration"></output><input id="s_transition_duration" type="range" min="0.2" max="1.5" step="0.1"></label>
+      </div>
+    </details>
+
+    <details>
+      <summary>YouTube</summary>
+      <div class="fields">
+        <label>Privacy<select id="s_yt_privacy"><option value="private">Private</option><option value="unlisted">Unlisted</option><option value="public">Public</option></select></label>
+        <label>Schedule (makes it private until then)<input id="s_yt_schedule" type="datetime-local"></label>
+        <div class="row"><button id="ytConnect" class="ghost">Connect YouTube</button><span id="ytStatus" class="muted"></span></div>
+      </div>
+    </details>
+
+    <div class="row"><button id="saveSettings" class="ghost">Save settings</button></div>
+
+    <div class="storage">
+      <div class="row between"><span>Cache <b id="cacheSize">–</b></span><button id="clearCache" class="ghost sm">Clear Cache</button></div>
+      <div class="row between"><span>Shorts <b id="shortsSize">–</b></span><button id="clearShorts" class="ghost sm">Clear Shorts</button></div>
+    </div>
+  </section>
+
+  <section class="col stage">
+    <div class="hud"><div class="ring"></div>
+      <div class="phone">
+        <video id="player" controls playsinline hidden></video>
+        <div id="idleMsg" class="idle-msg">Your Short appears here</div>
+      </div>
+    </div>
+    <div class="progress"><div id="bar"></div></div>
+    <div id="stepLabel" class="muted">Ready</div>
+    <div id="actions" class="row" hidden>
+      <a id="download" class="btn" download>Download MP4</a>
+      <button id="upload" class="ghost">Upload to YouTube</button>
+    </div>
+    <div id="meta" class="meta" hidden></div>
+    <div id="library" class="library"></div>
+  </section>
+
+  <section class="col term">
+    <div class="row between"><span class="big">Pipeline log</span><button id="clearLog" class="ghost sm">Clear</button></div>
+    <div id="log" class="log" role="log" aria-live="polite"></div>
+    <div id="health" class="health"></div>
+  </section>
+</main>
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
